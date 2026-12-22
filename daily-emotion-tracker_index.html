@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f2">
+    <title>Daylight — your daily mood journal</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='22' fill='%23e5eee1'/%3E%3Ctext x='32' y='47' font-size='48' text-anchor='middle' fill='%23567d62'%3E✳%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>daylight</span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Just for you</span>
+      </header>
+
+      <section id="calendar-view" class="view">
+        <div class="intro">
+          <p class="eyebrow">YOUR LITTLE MOMENT OF REFLECTION</p>
+          <h1>A little check-in,<br><span>every day.</span></h1>
+          <p class="intro-copy">Notice how you feel. The small things count.</p>
+        </div>
+
+        <section class="calendar-card" aria-label="Mood calendar">
+          <div class="calendar-heading">
+            <div>
+              <p class="section-kicker">YOUR JOURNAL</p>
+              <h2 id="month-label"></h2>
+            </div>
+            <div class="month-controls" aria-label="Calendar month controls">
+              <button id="previous-month" class="icon-button" type="button" aria-label="Previous month">‹</button>
+              <button id="next-month" class="icon-button" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="calendar-grid weekday-row" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calendar-days" class="calendar-grid days-grid"></div>
+          <div class="calendar-legend">
+            <span class="legend-sparkle" aria-hidden="true">✦</span>
+            <span>Your feelings, one day at a time</span>
+          </div>
+        </section>
+
+        <button id="add-entry" class="primary-button" type="button">
+          <span class="button-plus" aria-hidden="true">＋</span>
+          <span id="add-entry-label">How are you feeling today?</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p id="today-note" class="today-note"></p>
+        <p id="storage-message" class="storage-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="editor-view" class="view editor-view" hidden>
+        <button id="back-to-calendar" class="back-button" type="button"><span aria-hidden="true">←</span> Calendar</button>
+        <div class="editor-heading">
+          <p class="eyebrow">A MOMENT FOR YOU</p>
+          <h1>How was your<br><span>day?</span></h1>
+          <p id="entry-date" class="intro-copy"></p>
+        </div>
+
+        <section class="editor-section" aria-labelledby="mood-heading">
+          <div class="section-title-row">
+            <div>
+              <p class="section-kicker">FIRST, THE BIG PICTURE</p>
+              <h2 id="mood-heading">What’s your mood?</h2>
+            </div>
+            <span class="required-label">CHOOSE ONE</span>
+          </div>
+          <div id="mood-options" class="mood-options" role="radiogroup" aria-labelledby="mood-heading"></div>
+        </section>
+
+        <section class="editor-section adjectives-section" aria-labelledby="adjectives-heading">
+          <div class="section-title-row">
+            <div>
+              <p class="section-kicker">THE LITTLE DETAILS</p>
+              <h2 id="adjectives-heading">What else was in your day?</h2>
+            </div>
+            <span class="optional-label">PICK ANY</span>
+          </div>
+          <div id="adjective-options" class="adjective-options"></div>
+        </section>
+
+        <div class="editor-actions">
+          <p id="editor-message" class="editor-message" role="status" aria-live="polite"></p>
+          <button id="save-entry" class="primary-button done-button" type="button" disabled>
+            <span>Done</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer-note">Made for the days that make up a life <span aria-hidden="true">♥</span></footer>
+    </main>
+  </body>
+</html>
